@@ -3,11 +3,22 @@ SHELL := /bin/bash
 UV ?= uv
 # See pyproject [tool.pytest]: import the package from src/ without relying on the .pth file.
 export PYTHONPATH := $(CURDIR)/src
+
+# Load settings from .env when it exists (see .env.example and src/pipeline/config.py).
+ifneq (,$(wildcard .env))
+include .env
+export
+endif
+
+# `make demo` runs the whole pipeline on the synthetic fixture, no download needed.
+DEMO_ENV := DATAROOT=tests/fixtures/nuscenes-tiny NUSCENES_VERSION=v1.0-tiny \
+	LAKE_URI=data/demo/lake WAREHOUSE_PATH=data/demo/warehouse.duckdb
+PIPELINE := $(UV) run python -m pipeline.cli
 COMPOSE ?= docker compose
 MINIO_API_PORT ?= 9000
 
 .DEFAULT_GOAL := help
-.PHONY: help setup download up down logs test lint format fixture ingest build dashboard
+.PHONY: help setup download up down logs test lint format fixture ingest build dashboard demo
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  make %-10s %s\n", $$1, $$2}'
@@ -49,8 +60,11 @@ format: ## Auto-fix lint and formatting
 fixture: ## Regenerate the tiny synthetic test dataset
 	$(UV) run python scripts/make_fixture.py
 
-ingest: ## raw -> bronze (Phase 2)
-	@echo "Coming in Phase 2: ingest nuScenes into bronze (Parquet + MinIO)."
+ingest: ## raw -> bronze: Parquet tables + point clouds in the lake (LAKE_URI)
+	$(PIPELINE) ingest
+
+demo: ## Run the pipeline end to end on the synthetic fixture (no download)
+	$(DEMO_ENV) $(PIPELINE) ingest
 
 build: ## silver -> gold with dbt (Phase 4)
 	@echo "Coming in Phase 4: dbt build (gold models + tests)."

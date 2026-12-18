@@ -1,0 +1,11 @@
+{
+  "_comment": "Scene -> split assignment per dataset version. v1.0-mini follows the official nuScenes devkit split lists (nuscenes/utils/splits.py: mini_train, mini_val). v1.0-tiny is the synthetic test fixture.",
+  "v1.0-mini": {
+    "train": ["scene-0061", "scene-0553", "scene-0655", "scene-0757", "scene-0796", "scene-1077", "scene-1094", "scene-1100"],
+    "val": ["scene-0103", "scene-0916"]
+  },
+  "v1.0-tiny": {
+    "train": ["scene-0001"],
+    "val": ["scene-0002"]
+  }
+}
