@@ -49,7 +49,29 @@ def cmd_silver(settings: Settings) -> int:
     return 0
 
 
-COMMANDS = {"ingest": cmd_ingest, "silver": cmd_silver}
+def cmd_build(settings: Settings) -> int:
+    from pipeline.gold import run_dbt, stage_silver, write_dq_summary
+
+    start = time.perf_counter()
+    store = open_store(settings.lake_uri)
+    silver_dir = stage_silver(store, settings.warehouse_path.parent / ".silver_cache")
+    result = run_dbt(silver_dir, settings.warehouse_path)
+    elapsed = time.perf_counter() - start
+    print(
+        f"dbt run + test into {settings.warehouse_path} ({elapsed:.1f}s): "
+        f"{result.models_built} models, {result.tests_passed} tests passed, "
+        f"{result.tests_warned} warned, {result.tests_failed} failed"
+    )
+    for failure in result.failures:
+        print(f"  FAIL {failure}")
+    if result.models_built:
+        report = settings.warehouse_path.parent / "reports" / f"data_quality_{settings.version}.md"
+        write_dq_summary(settings.warehouse_path, settings.version, report, result)
+        print(f"  data quality summary: {report}")
+    return 0 if result.success else 1
+
+
+COMMANDS = {"ingest": cmd_ingest, "silver": cmd_silver, "build": cmd_build}
 
 
 def main(argv: list[str] | None = None) -> int:

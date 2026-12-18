@@ -18,7 +18,7 @@ COMPOSE ?= docker compose
 MINIO_API_PORT ?= 9000
 
 .DEFAULT_GOAL := help
-.PHONY: help setup download up down logs test lint format fixture ingest silver build dashboard demo
+.PHONY: help setup download up down logs test lint format fixture ingest silver build pipeline dashboard demo
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  make %-10s %s\n", $$1, $$2}'
@@ -69,9 +69,12 @@ silver: ## bronze -> silver: validate (pandera), quarantine bad rows
 demo: ## Run the pipeline end to end on the synthetic fixture (no download)
 	$(DEMO_ENV) $(PIPELINE) ingest
 	$(DEMO_ENV) $(PIPELINE) silver
+	$(DEMO_ENV) $(PIPELINE) build
 
-build: ## silver -> gold with dbt (Phase 4)
-	@echo "Coming in Phase 4: dbt build (gold models + tests)."
+build: ## silver -> gold: dbt models + tests in DuckDB, then the DQ summary
+	$(PIPELINE) build
+
+pipeline: ingest silver build ## Run ingest, silver and build in order
 
 dashboard: ## Streamlit dashboard (Phase 5)
 	@echo "Coming in Phase 5: Streamlit dashboard."
