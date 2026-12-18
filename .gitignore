@@ -1,0 +1,29 @@
+# Data never goes in git (see SPEC.md ground rules)
+data/*
+!data/.gitkeep
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# dbt / Dagster (later phases)
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+.dagster/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
