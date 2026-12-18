@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: points_per_frame
+    description: LiDAR points per frame with a Tukey outlier flag.
+    columns:
+      - name: frame_id
+        data_tests: [unique, not_null]
+      - name: n_points
+        data_tests: [not_null]
+
+  - name: class_distribution
+    description: Boxes and distinct objects per class, split and scene.
+
+  - name: boxes_by_distance_band
+    description: Box counts and LiDAR evidence by distance band from the ego vehicle.
+
+  - name: sparse_boxes
+    description: Boxes with fewer than `sparse_box_max_points` LiDAR points (labeling-quality signal).
+    columns:
+      - name: annotation_id
+        data_tests: [unique]
+
+  - name: split_leakage_check
+    description: One row per leak (scene or frame content in more than one split). Must be empty.
+
+  - name: split_summary
+    description: Per split size, class coverage, sparse boxes and leakage status.
+    columns:
+      - name: split
+        data_tests: [unique, not_null]
+
+  - name: data_quality_report
+    description: All data-quality checks of the run (silver + gold) with pass/fail/warn status.
+    columns:
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments: {values: [pass, fail, warn]}

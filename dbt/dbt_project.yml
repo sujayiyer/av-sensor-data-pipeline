@@ -1,0 +1,22 @@
+name: av_pipeline
+version: "1.0.0"
+config-version: 2
+profile: av_pipeline
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: target
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Boxes with fewer LiDAR points than this are flagged as hard-to-label / low-evidence.
+  sparse_box_max_points: 5
+  # Distance bands for boxes_by_distance_band, in metres: [lower, upper)
+  distance_bands: [[0, 30], [30, 50], [50, 100]]
+
+models:
+  av_pipeline:
+    gold:
+      +materialized: table
+      +schema: gold

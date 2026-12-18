@@ -1,0 +1,8 @@
+# DuckDB warehouse. The CLI (`python -m pipeline.cli build`) sets WAREHOUSE_PATH and SILVER_DIR.
+av_pipeline:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('WAREHOUSE_PATH', '../data/warehouse.duckdb') }}"
+      threads: 4

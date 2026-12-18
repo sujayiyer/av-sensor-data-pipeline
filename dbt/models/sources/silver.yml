@@ -1,0 +1,113 @@
+version: 2
+
+# Silver Parquet files written by src/pipeline/transform/silver.py.
+# dbt-duckdb reads them in place via `external_location`; SILVER_DIR is set by the CLI.
+sources:
+  - name: silver
+    meta:
+      external_location: "{{ env_var('SILVER_DIR') }}/{name}.parquet"
+    tables:
+      - name: scenes
+        columns:
+          - name: scene_id
+            data_tests: [unique, not_null]
+          - name: name
+            data_tests: [unique, not_null]
+          - name: n_frames
+            data_tests: [not_null]
+
+      - name: scene_splits
+        columns:
+          - name: scene_name
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: "source('silver', 'scenes')"
+                    field: name
+          - name: split
+            data_tests:
+              - accepted_values:
+                  arguments: {values: [train, val, test]}
+
+      - name: frames
+        columns:
+          - name: frame_id
+            data_tests: [unique, not_null]
+          - name: scene_id
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: "source('silver', 'scenes')"
+                    field: scene_id
+          - name: lidar_file_key
+            data_tests:
+              - unique
+              - not_null
+              - relationships:
+                  arguments:
+                    to: "source('silver', 'point_cloud_files')"
+                    field: lidar_file_key
+
+      - name: point_cloud_files
+        columns:
+          - name: lidar_file_key
+            data_tests: [unique, not_null]
+          - name: frame_id
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: "source('silver', 'frames')"
+                    field: frame_id
+
+      - name: annotations
+        columns:
+          - name: annotation_id
+            data_tests: [unique, not_null]
+          - name: frame_id
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: "source('silver', 'frames')"
+                    field: frame_id
+          - name: category
+            data_tests:
+              - relationships:
+                  arguments:
+                    to: "source('silver', 'categories')"
+                    field: name
+
+      - name: calibrations
+        columns:
+          - name: frame_id
+            data_tests:
+              - relationships:
+                  arguments:
+                    to: "source('silver', 'frames')"
+                    field: frame_id
+          - name: sensor_id
+            data_tests:
+              - relationships:
+                  arguments:
+                    to: "source('silver', 'sensors')"
+                    field: sensor_id
+
+      - name: sensors
+        columns:
+          - name: sensor_id
+            data_tests: [unique, not_null]
+
+      - name: categories
+        columns:
+          - name: category_id
+            data_tests: [unique, not_null]
+          - name: name
+            data_tests: [unique, not_null]
+
+      - name: python_checks
+        description: Per-check results from silver validation (pandera + cascade + checksum drift).
+        meta:
+          external_location: "{{ env_var('SILVER_DIR') }}/_dq/python_checks.parquet"
