@@ -5,11 +5,15 @@ description = "End-to-end data pipeline for autonomous-driving LiDAR data (nuSce
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
 dependencies = [
+    "boto3>=1.45.4",
     "numpy>=1.26",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
 ]
 
 [dependency-groups]
 dev = [
+    "moto>=5.2.7",
     "pytest>=8",
     "ruff>=0.8",
 ]
