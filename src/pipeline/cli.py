@@ -31,7 +31,25 @@ def cmd_ingest(settings: Settings) -> int:
     return 0
 
 
-COMMANDS = {"ingest": cmd_ingest}
+def cmd_silver(settings: Settings) -> int:
+    from pipeline.transform.silver import build_silver
+
+    start = time.perf_counter()
+    report = build_silver(open_store(settings.lake_uri), settings.sensor_range_m)
+    elapsed = time.perf_counter() - start
+    print(f"Silver build in {settings.lake_uri} ({elapsed:.1f}s)")
+    for name in sorted(report.rows):
+        print(
+            f"  {name:<18} {report.rows[name]:>7} rows  {report.quarantined[name]:>5} quarantined"
+        )
+    failed = report.failed_checks
+    print(f"  checks: {len(report.checks)} run, {len(failed)} with failures")
+    for c in failed:
+        print(f"    FAIL {c.table}.{c.check}: {c.rows_failed}/{c.rows_checked} rows quarantined")
+    return 0
+
+
+COMMANDS = {"ingest": cmd_ingest, "silver": cmd_silver}
 
 
 def main(argv: list[str] | None = None) -> int:

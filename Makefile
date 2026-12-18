@@ -18,7 +18,7 @@ COMPOSE ?= docker compose
 MINIO_API_PORT ?= 9000
 
 .DEFAULT_GOAL := help
-.PHONY: help setup download up down logs test lint format fixture ingest build dashboard demo
+.PHONY: help setup download up down logs test lint format fixture ingest silver build dashboard demo
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  make %-10s %s\n", $$1, $$2}'
@@ -63,8 +63,12 @@ fixture: ## Regenerate the tiny synthetic test dataset
 ingest: ## raw -> bronze: Parquet tables + point clouds in the lake (LAKE_URI)
 	$(PIPELINE) ingest
 
+silver: ## bronze -> silver: validate (pandera), quarantine bad rows
+	$(PIPELINE) silver
+
 demo: ## Run the pipeline end to end on the synthetic fixture (no download)
 	$(DEMO_ENV) $(PIPELINE) ingest
+	$(DEMO_ENV) $(PIPELINE) silver
 
 build: ## silver -> gold with dbt (Phase 4)
 	@echo "Coming in Phase 4: dbt build (gold models + tests)."
