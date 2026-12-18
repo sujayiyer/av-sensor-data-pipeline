@@ -21,9 +21,11 @@ build/
 dbt/target/
 dbt/dbt_packages/
 dbt/logs/
+logs/
 .dagster/
 
 # OS / editors
 .DS_Store
 .idea/
 .vscode/
+dbt/.user.yml
