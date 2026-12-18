@@ -1,0 +1,22 @@
+[
+  {
+    "token": "1",
+    "level": "v0-40",
+    "description": "visibility of the instance is v0-40"
+  },
+  {
+    "token": "2",
+    "level": "v40-60",
+    "description": "visibility of the instance is v40-60"
+  },
+  {
+    "token": "3",
+    "level": "v60-80",
+    "description": "visibility of the instance is v60-80"
+  },
+  {
+    "token": "4",
+    "level": "v80-100",
+    "description": "visibility of the instance is v80-100"
+  }
+]

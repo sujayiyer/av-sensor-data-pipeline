@@ -1,0 +1,12 @@
+[
+  {
+    "token": "7727d4b4f1a0a51d4ea362cfc6eeaf32",
+    "channel": "LIDAR_TOP",
+    "modality": "lidar"
+  },
+  {
+    "token": "907fefe10a8ab41ce1dcccc2cbcce017",
+    "channel": "CAM_FRONT",
+    "modality": "camera"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "token": "e5868ff23ebadb57113a4f67bf5e5909",
+    "name": "vehicle.car",
+    "description": ""
+  },
+  {
+    "token": "673c9dd102b557835824a7ecb0eec5a9",
+    "name": "human.pedestrian.adult",
+    "description": ""
+  },
+  {
+    "token": "bea459f4a778c59281e9293986e74c74",
+    "name": "movable_object.barrier",
+    "description": ""
+  }
+]

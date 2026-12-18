@@ -1,0 +1,98 @@
+[
+  {
+    "token": "efb6ef60d6e1acc9699e20a626a2839a",
+    "sensor_token": "7727d4b4f1a0a51d4ea362cfc6eeaf32",
+    "translation": [
+      0.94,
+      0.0,
+      1.84
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera_intrinsic": []
+  },
+  {
+    "token": "2d55aa883513dc442d64b5b48f0fd69e",
+    "sensor_token": "907fefe10a8ab41ce1dcccc2cbcce017",
+    "translation": [
+      1.7,
+      0.0,
+      1.51
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera_intrinsic": [
+      [
+        1266.4,
+        0.0,
+        816.3
+      ],
+      [
+        0.0,
+        1266.4,
+        491.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  {
+    "token": "267ec28d0218a403f4239a9650f70053",
+    "sensor_token": "7727d4b4f1a0a51d4ea362cfc6eeaf32",
+    "translation": [
+      0.94,
+      0.0,
+      1.84
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera_intrinsic": []
+  },
+  {
+    "token": "30d69f9e4635576883800834658321a5",
+    "sensor_token": "907fefe10a8ab41ce1dcccc2cbcce017",
+    "translation": [
+      1.7,
+      0.0,
+      1.51
+    ],
+    "rotation": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera_intrinsic": [
+      [
+        1266.4,
+        0.0,
+        816.3
+      ],
+      [
+        0.0,
+        1266.4,
+        491.5
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  }
+]

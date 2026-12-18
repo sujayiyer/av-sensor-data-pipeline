@@ -1,0 +1,30 @@
+[
+  {
+    "token": "1c41b07a092b4025c77cf687ac440611",
+    "category_token": "e5868ff23ebadb57113a4f67bf5e5909",
+    "nbr_annotations": 3,
+    "first_annotation_token": "e168752c1019657525ad4781ded04b70",
+    "last_annotation_token": "67ee22a5315ad26244a577a0e847d087"
+  },
+  {
+    "token": "7e3af4c32d7caff414afafd67ffef6be",
+    "category_token": "673c9dd102b557835824a7ecb0eec5a9",
+    "nbr_annotations": 3,
+    "first_annotation_token": "b47dc07c6381ccf88c1bde9a4c5dec65",
+    "last_annotation_token": "f755da029a4fbac8b5a601a0505145b1"
+  },
+  {
+    "token": "3a367a6ffddabef7a8ea1a9e5684876e",
+    "category_token": "e5868ff23ebadb57113a4f67bf5e5909",
+    "nbr_annotations": 3,
+    "first_annotation_token": "48d6e796b5b906005ef18bafcc324ceb",
+    "last_annotation_token": "6da12c2752046aaeff2b08c467eb0ef2"
+  },
+  {
+    "token": "a5c824f13b8ec9849ab25b9dab427e54",
+    "category_token": "673c9dd102b557835824a7ecb0eec5a9",
+    "nbr_annotations": 3,
+    "first_annotation_token": "64592251f7284160e699177eb6fd5205",
+    "last_annotation_token": "1b589f5bbc9bc442871c8cb429e39d82"
+  }
+]

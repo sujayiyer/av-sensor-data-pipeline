@@ -1,0 +1,20 @@
+[
+  {
+    "token": "561f037969f5aa05af9e58d5cbffd280",
+    "log_token": "3c1417a3aec72de2a3edcfe900711a3f",
+    "nbr_samples": 3,
+    "first_sample_token": "e34d0faa5eac8fc8e04dd38cc5324d3b",
+    "last_sample_token": "bdf50ed441be0b8c3d029e461f829299",
+    "name": "scene-0001",
+    "description": "Synthetic test scene (not real nuScenes data)"
+  },
+  {
+    "token": "8b17546a5ede55c43e05acd25aeba828",
+    "log_token": "7e9f9cb76bd43180c6f954301e97218e",
+    "nbr_samples": 3,
+    "first_sample_token": "44f8160dde0a6eaf7f0f8daa447b3bcc",
+    "last_sample_token": "2e2fb26467475c9f9f847162cd6b21fb",
+    "name": "scene-0002",
+    "description": "Synthetic test scene (not real nuScenes data)"
+  }
+]

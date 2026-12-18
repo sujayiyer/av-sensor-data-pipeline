@@ -1,0 +1,12 @@
+[
+  {
+    "token": "412442caf4756822558613d854088122",
+    "name": "vehicle.moving",
+    "description": ""
+  },
+  {
+    "token": "3fe745e24781cfd65d4d34ca9de90db1",
+    "name": "pedestrian.standing",
+    "description": ""
+  }
+]

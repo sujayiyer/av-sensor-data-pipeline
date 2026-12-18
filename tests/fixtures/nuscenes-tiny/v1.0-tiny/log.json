@@ -1,0 +1,16 @@
+[
+  {
+    "token": "3c1417a3aec72de2a3edcfe900711a3f",
+    "logfile": "synthetic-scene-0001",
+    "vehicle": "synthetic",
+    "date_captured": "2018-07-24",
+    "location": "singapore-onenorth"
+  },
+  {
+    "token": "7e9f9cb76bd43180c6f954301e97218e",
+    "logfile": "synthetic-scene-0002",
+    "vehicle": "synthetic",
+    "date_captured": "2018-07-24",
+    "location": "boston-seaport"
+  }
+]
