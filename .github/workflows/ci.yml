@@ -23,5 +23,15 @@ jobs:
       - name: Test (pytest, on the synthetic fixture)
         run: make test
 
+      - name: Run the whole pipeline on the fixture (ingest, silver, dbt run + test)
+        run: make demo
+
+      - name: Upload data quality summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-quality-summary
+          path: data/demo/reports/
+
       - name: Validate docker-compose.yml
         run: cp .env.example .env && docker compose config --quiet
